@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ order.order_id }} | ShopSphere{% endblock %}
+{% block content %}
+<div class="container py-5"><h1>Order {{ order.order_id }}</h1>
+<div class="row g-4 mt-2"><div class="col-lg-7"><div class="summary-card">
+{% for item in order.items.all %}
+<div class="d-flex justify-content-between border-bottom py-3"><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>₹{{ item.get_total }}</strong></div>
+{% endfor %}
+<h4 class="d-flex justify-content-between mt-3"><span>Total</span><span>₹{{ order.total_amount }}</span></h4>
+</div></div>
+<div class="col-lg-5"><div class="summary-card">
+<p><strong>Order Status:</strong> {{ order.order_status|title }}</p>
+<p><strong>Payment:</strong> {{ order.payment_method|title }} / {{ order.payment_status|title }}</p>
+<p><strong>Shipping:</strong><br>{{ order.shipping_address|linebreaksbr }}</p>
+<p><strong>Placed:</strong> {{ order.created_at|date:"d M Y, h:i A" }}</p>
+</div></div></div></div>
+{% endblock %}

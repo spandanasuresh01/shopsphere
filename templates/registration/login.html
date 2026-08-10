@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Login | ShopSphere{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="auth-card">
+<h2>Welcome Back</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-dark w-100">Login</button></form>
+<p class="mt-3">New user? <a href="{% url 'register' %}">Create an account</a></p>
+</div></div>
+{% endblock %}

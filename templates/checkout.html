@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Checkout | ShopSphere{% endblock %}
+{% block content %}
+<div class="container py-5">
+<h1>Checkout</h1>
+<div class="row g-4 mt-2">
+<div class="col-lg-7"><div class="summary-card">
+<form method="post">{% csrf_token %}
+  {% for field in form %}
+    <div class="mb-3"><label class="form-label">{{ field.label }}</label>{{ field }}{% for e in field.errors %}<div class="text-danger">{{ e }}</div>{% endfor %}</div>
+  {% endfor %}
+  <button class="btn btn-dark btn-lg">Place Order</button>
+</form>
+</div></div>
+<div class="col-lg-5"><div class="summary-card">
+<h4>Order Summary</h4>
+{% for item in cart.items.all %}<div class="d-flex justify-content-between py-2"><span>{{ item.product.name }} × {{ item.quantity }}</span><span>₹{{ item.get_total }}</span></div>{% endfor %}
+<hr><h4 class="d-flex justify-content-between"><span>Total</span><span>₹{{ total }}</span></h4>
+</div></div>
+</div></div>
+{% endblock %}

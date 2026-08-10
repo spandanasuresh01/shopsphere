@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}My Orders | ShopSphere{% endblock %}
+{% block content %}
+<div class="container py-5"><h1>My Orders</h1>
+{% for order in orders %}
+<div class="order-card mb-3">
+  <div><strong>{{ order.order_id }}</strong><div class="text-muted">{{ order.created_at|date:"d M Y, h:i A" }}</div></div>
+  <div><span class="badge bg-primary">{{ order.order_status|title }}</span><div>₹{{ order.total_amount }}</div></div>
+  <a class="btn btn-outline-dark" href="{% url 'order_detail' order.order_id %}">Details</a>
+</div>
+{% empty %}<div class="alert alert-info">No orders yet.</div>{% endfor %}
+</div>
+{% endblock %}

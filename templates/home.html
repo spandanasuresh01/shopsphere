@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}ShopSphere | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="hero-card">
+      <div>
+        <span class="badge bg-warning text-dark mb-3">SMART SHOPPING</span>
+        <h1>Discover products you'll love.</h1>
+        <p>Browse, compare, wishlist and order from one modern Django shopping platform.</p>
+        <a href="{% url 'product_list' %}" class="btn btn-light btn-lg">Explore Products</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container py-5">
+  <h2 class="section-title">Categories</h2>
+  <div class="row g-3 mb-5">
+    {% for c in categories %}
+    <div class="col-6 col-md-3">
+      <a class="category-card" href="{% url 'product_list' %}?category={{ c.slug }}">{{ c.name }}</a>
+    </div>
+    {% empty %}<p>No categories yet. Add them from Admin.</p>{% endfor %}
+  </div>
+
+  <h2 class="section-title">Featured Products</h2>
+  <div class="row g-4">
+    {% for p in featured %}
+    {% include "partials/product_card.html" with product=p %}
+    {% empty %}<p>No featured products yet.</p>{% endfor %}
+  </div>
+
+  <h2 class="section-title mt-5">Latest Products</h2>
+  <div class="row g-4">
+    {% for p in latest %}
+    {% include "partials/product_card.html" with product=p %}
+    {% empty %}<p>No products yet.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}
